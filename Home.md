@@ -7,7 +7,7 @@ Calcium is a code analysis engine for JavaScript content assist.
 
 ## Abstraction
 The abstraction strategy of Calcium:
-- abstract all numbers into one number type 
+- abstract all numbers into one number type ( similar for other primitive data )
 - null and undefined are ignored
 - abstract all of the objects from one constructor into one object type
 - abstract all of the function instances at one location into one function type if it has the same abstract scope

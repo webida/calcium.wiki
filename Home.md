@@ -5,6 +5,10 @@ Calcium is a code analysis engine for JavaScript content assist.
 - It provides several functions that look into the analysis results.
 - Those query results can be used to provide some content assist in editors.
 
+## Language support
+Currently, Calcium can analyze programs written in ES5.
+We support following ES6 features - block scope, arrow function, rest parameter, destructuring, default values.
+
 ## Abstraction
 The abstraction strategy of Calcium:
 - abstract all numbers into one number type ( similar for other primitive data )
@@ -56,3 +60,5 @@ However, the behavior of addType is quite different from that of AbsVal.
 - Auto-completion
 - Show type information
 - Show argument hints
+
+## Future Plan

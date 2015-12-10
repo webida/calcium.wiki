@@ -47,8 +47,6 @@ However, the behavior of addType is quite different from that of AbsVal.
 - IsCtor
 - IfObjType
 
-## Requests and responses
-
 ## Calcium plugin for webida
 ### Assist features
 - Rename variables
@@ -60,5 +58,7 @@ However, the behavior of addType is quite different from that of AbsVal.
 - Auto-completion
 - Show type information
 - Show argument hints
+
+### Requests and responses to calcium
 
 ## Future Plan

@@ -6,8 +6,16 @@ Calcium is a code analysis engine for JavaScript content assist.
 - Those query results can be used to provide some content assist in editors.
 
 ## Overview
+Calcium 
 
 ## Data structures
+### Types
+### AbsVal
+### VarBlock
+### Scope
+### Context
+### Cache
+### Constraints
 
 ## Requests and responses
 

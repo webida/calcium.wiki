@@ -5,16 +5,29 @@ Calcium is a code analysis engine for JavaScript content assist.
 - It provides several functions that look into the analysis results.
 - Those query results can be used to provide some content assist in editors.
 
-## Overview
-Calcium 
+## Abstraction
+The abstraction strategy of Calcium:
+- abstract all numbers into one number type 
+- null and undefined are ignored
+- abstract all of the objects from one constructor into one object type
+- abstract all of the function instances at one location into one function type if it has the same abstract scope
+On each of statements and expressions, we generate constraints and the types are propagated according to the constraints. 
 
 ## Data structures
+We use the following data structures for the analysis. 
+
 ### Types
+
 ### AbsVal
+
 ### VarBlock
+
 ### Scope
+
 ### Context
+
 ### Status
+
 ### Cache
 Cache is a mapping from program location and context to its corresponding AbsVal. 
 It is useful when querying the analysis result since the Cache has most of the result. 

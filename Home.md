@@ -23,9 +23,22 @@ On each of statements and expressions, we generate constraints and types are pro
 ## Data structures
 We use the following data structures for the analysis. 
 
-### Types
+### Type
+`Type` is the super-class of all types. It has several sub-classes.
+- `ObjType` extends `Type`
+- `PrimType` extends `Type`
+- `FnType` extends `ObjType`
+- `ArrType` extends `ObjType`
 
-### AbsVal
+### AVal
+Calcium basically collects possible types of expressions and variables into corresponding sets. 
+`AVal`s basically constitute type sets and propagation graph.
+- `AVal`'s instance variable `types` collects the propagated types. 
+- `AVal`'s additional instance variable `forwards` collects its propagation targets. Here, a propagation target can be either `AVal` or `CSTR`.
+Therefore, we know the propagation status from `AVal`'s `types` and propagation graphs from `AVal`'s `forwards`.
+`AVal`'s two most important methods are : 
+- `addType(type)` : it adds a single type to the `AVal`. It also adds the `type` to `forwards` targets.
+- `propagate(target)` : it adds all the type it has to the `target` and adds the `target` to `forwards`.
 
 ### VarBlock
 

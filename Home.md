@@ -7,15 +7,17 @@ Calcium is a code analysis engine for JavaScript content assist.
 
 ## Language support
 Currently, Calcium can analyze programs written in ES5.
-We support following ES6 features - block scope, arrow function, rest parameter, destructuring, default values.
+It additionally supports following ES6 features - block scope, arrow function, rest parameter, destructuring, default values.
 
 ## Abstraction
-The abstraction strategy of Calcium:
-- abstract all numbers into one number type ( similar for other primitive data )
-- null and undefined are ignored
+Calcium abstracts data based on types. 
+- abstract all numbers into number type ( similar for other primitive data )
+- null and undefined are ignored.
 - abstract all of the objects from one constructor into one object type
-- abstract all of the function instances at one location into one function type if it has the same abstract scope
-On each of statements and expressions, we generate constraints and the types are propagated according to the constraints. 
+- abstract all of the function instances at one location into one function type if it has the same abstract scope.
+
+## Constraints
+On each of statements and expressions, we generate constraints and types are propagated according to the constraints. 
 
 ## Data structures
 We use the following data structures for the analysis. 

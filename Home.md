@@ -19,15 +19,16 @@ Calcium abstracts data to their types.
 
 ### Constraints
 On each of statements and expressions, we generate constraints and types are propagated according to the constraints. 
+We do not present the details of constraint generation. However, you can the overview from the data structure we use in the analysis. 
 
 ## Data structures
 We use the following data structures for the analysis. 
 
 ### Type
 `Type` is the super-class of all types. It has several sub-classes.
-- `ObjType` extends `Type`
-- `PrimType` extends `Type`
-- `FnType` extends `ObjType`
+- `ObjType` extends `Type`: `ObjType` is the class for abstract objects. Each `FnType` has one `ObjType` instance which represents all of its concrete objects. `ObjType` has instance variable `props` which is a mapping from string properties to `AVal`s. We use `null` value to represent the unknown properties. 
+- `PrimType` extends `Type` : `PrimType` has 3 instances - `PrimNumber`, `PrimString` and `PrimBoolean`. We abstract each primitive value into one of 3 instances. 
+- `FnType` extends `ObjType` : Since functions are also objects, `FnType` inherits `ObjType`. `FnType` has additional information specific for functions like list of parameters, abstract scope, lexical this for arrow function and so on.
 - `ArrType` extends `ObjType`
 
 ### AVal

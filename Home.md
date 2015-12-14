@@ -43,8 +43,6 @@ Therefore, we know the propagation status from `types` and propagation graphs fr
 - `addType(type)` : add a single type to `this` and also add `type` to each target in `forwards`.
 - `propagate(target)` : add all the types it has to the `target` and adds `target` to its `forwards`.
 
-### AbsCache
-
 ### VarBlock
 
 ### Scope
@@ -53,9 +51,10 @@ Therefore, we know the propagation status from `types` and propagation graphs fr
 
 ### Status
 
-### Cache
-Cache is a mapping from program location and context to its corresponding AbsVal. 
-It is useful when querying the analysis result since the Cache has most of the result. 
+### AbsCache
+For each analysis, we use only one instance `AbsCache` which is `Ĉ`.
+`Ĉ` is basically a mapping from program location and context to its corresponding `AVal`. 
+It is useful when querying the analysis result since `Ĉ` has most of the data. 
 
 ### CSTR
 CSTR is the super class of special constraints.

@@ -61,6 +61,15 @@ Therefore, we know the propagation status from `types` and propagation graphs fr
 Calcium supports context sensitivity by distinguishing various `AVal`s according to the context. The context information is a list of call-sites. `CallSiteContext` generates and manipulates the context information. To analyze functions that have never been called, we introduced `nullContext` and we insert fake calls from `nullContext` encountering functions' declarations. At `nullContext`, we do not propagate any types to arguments. Note that appending a call-site to `nullContext` gives again `nullContext`. You may regard `nullContext` as the bottom of all contexts. 
 
 ### Status
+`Status` is the class for environmental information that we carry during the constraint generation. 
+Each status instance has
+- `self` : `AVal` for the current `this`
+- `ret` : `AVal` for collecting return values
+- `exc` : `AVal` for collecting exception values
+- `delta` : `CallSiteContext` instance for current context
+- `sc` : `Scope` instance for current scope
+We should change the `Status` when we visit functions, block, try block and so on.
+We provide deep equality for `Status` not to visit 'same' code with 'same' status. 
 
 ### AbsCache
 For each analysis, we use only one instance `AbsCache` which is `Ĉ`.

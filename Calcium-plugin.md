@@ -12,8 +12,9 @@ The assist features of the plugin are
 - Highlight same this keywords : When the cursor is at `this` keyword, the plugin automatically highlights all the occurrences of the same `this` and the owning function's `function` keyword. Especially when ordinary function and arrow functions are mixed, this feature helps find the equivalent `this`s and the owning function of `this`. For example, see
  - ![image](https://cloud.githubusercontent.com/assets/10084341/11804708/293807a0-a349-11e5-808c-c0d78153390e.png)
 
-- Jump to function definition: When the cursor is at an expression and the analysis has found that the expression can have a function value, we can jump to the definition site of the function by pressing `Alt-.`. For example, 
- - 
+- Jump to function definition: When the cursor is at an expression and the analysis has found that the expression can have a function value, we can jump to the definition site of the function by pressing `Alt-.`. For example, in the following screenshot, we can jump from the call site to the definition site. 
+ - ![image](https://cloud.githubusercontent.com/assets/10084341/11805083/76588b88-a34c-11e5-976f-18150be77f84.png)
+
 
 - Highlight escaping statements
 

@@ -1,7 +1,7 @@
-Once we have analyzed a program, we can obtain useful information by using several APIs.
-### Queries to calcium and its responses
+Once we have analyzed a program and get the `result` from `getAnalysisResult`, we can obtain useful information from `result` by using several APIs.
 
-- `findVarRefsAt`
+### Queries to calcium and its responses
+- `findVarRefsAt(result.AST, pos)` : 
 - `findEscapingStatements`
 - `findThisExpressions`
 - `getTypeData`

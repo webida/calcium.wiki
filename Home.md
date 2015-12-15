@@ -5,7 +5,7 @@ Calcium is a code analysis engine for JavaScript content assist.
 - It provides several functions that look into the analysis results.
 - Those query results can be used to provide some content assist in editors.
 
-## Analysis
+## Analysis Overview
 ### Language support
 Currently, calcium can analyze programs written in ES5.
 It additionally supports some ES6 features including block scope, arrow function, rest parameter, destructuring, default values.
@@ -20,5 +20,3 @@ Calcium abstracts data to their types.
 ### Constraints
 On each of statements and expressions, we generate constraints and types are propagated according to the constraints. 
 We do not present the details of constraint generation. However, you can the overview from the data structure we use in the analysis. 
-
-## Future Plan

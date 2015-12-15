@@ -57,7 +57,8 @@ Therefore, we know the propagation status from `types` and propagation graphs fr
 - Its instance variable `varMap` has the mapping from variables to their `AVal`s.
 - The most important method is `getAValOf(varName)` that returns the `AVal` for variable named `varName` from `varMap`. It recursively visits parent `Scope` if the variable is not found in its `varMap`. 
 
-### Context
+### CallSiteContext
+Calcium supports context sensitivity by distinguishing various `AVal`s according to the context. The context information is a list of call-sites. `CallSiteContext` generates and manipulates the context information. To analyze functions that have never been called, we introduced `nullContext` and we insert fake calls from `nullContext` encountering functions' declarations. At `nullContext`, we do not propagate any types to arguments. Note that appending a call-site to `nullContext` gives again `nullContext`. You may regard `nullContext` as the bottom of all contexts. 
 
 ### Status
 

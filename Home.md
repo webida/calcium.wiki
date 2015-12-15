@@ -21,7 +21,7 @@ Calcium abstracts data to their types.
 On each of statements and expressions, we generate constraints and types are propagated according to the constraints. 
 We do not present the details of constraint generation. However, you can the overview from the data structure we use in the analysis. 
 
-## Data structures
+## Domains (Data structures)
 We use the several data structures for the analysis.
 Since the data structures reflect the design of the analysis domain, it is crucial to understand the analysis.
 

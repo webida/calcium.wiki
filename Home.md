@@ -23,5 +23,6 @@ We do not present the details of constraint generation. However, you can the ove
 
 ## For more information on
 - analysis design, see [[Domains]].
+- how to query its analysis result, see [[Query APIs]].
 - calcium plugin for webida, see [[Calcium plugin]].
 - future plans, see [[Future Plan]].

@@ -52,6 +52,10 @@ Therefore, we know the propagation status from `types` and propagation graphs fr
 - The most important method is `getScopeInstance(paren, delta)` which returns a `Scope` instance whose parent `Scope` is `paren` and whose `varMap` is an instance for `delta` context. 
 
 ### Scope
+`Scope` is the class for abstract scopes which we carry during constraint generation to obtain `AVal`s for variables. 
+- Its instance variable `paren` has the parent `Scope` instance. We visit a finite list of `Scope`s to look up variables. Note that the graph of `Shape` induced by `paren` does not have any cycles. 
+- Its instance variable `varMap` has the mapping from variables to their `AVal`s.
+- The most important method is `getAValOf(varName)` that retuns the `AVal` of variable named `varName`. It recursively visit parent `Scope` if the variable is not found in itself. 
 
 ### Context
 

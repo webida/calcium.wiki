@@ -77,15 +77,15 @@ For each analysis, we use only one instance `AbsCache` which is `Ĉ`.
 It is useful when querying the analysis result since `Ĉ` has most of the data. 
 
 ### CSTR
-CSTR is the super class of special constraints.
-A CSTR instance can be a target for type propagation since it has addType function.
-However, the behavior of addType is quite different from that of AbsVal. 
-- ReadProp
-- WriteProp
-- IsAdded
-- IsCallee
-- IsCtor
-- IfObjType
+`CSTR` is the super class of special constraints.
+A `CSTR` instance can be a target for type propagation since it has `addType` function.
+However, the behavior of `addType` is quite different from that of `AbsVal`.  
+- `ReadProp(prop, to)` : When an `AVal` for a receiver gets a new type, the `AVal` for the member access can get new types from the property of the new type. For such case, we generate a constraint from the `AVal` of the receiver to `new ReadProp(prop, to)` where `prop` is a string or null representing the property and `to` is the `AVal` for member access. When a type is added to the receiver `AVal`, `addType(obj)` is executed where `obj` being the new type. Due to JavaScript's prototype inheritance, in principle we should recursively generate similar constraints for all prototype types. However, we made an unsound choice : we stop visiting prototypes as soon as we find the property. The intention is to read out the property from the most closest types in the prototype chain. For assisting property, often this unsoundness approach is faster and what users expect.
+- `WriteProp(prop, from)` : Assume we have a property write statement. When the `AVal` for the receiver gets a new type, its property should contain the types of RHS. For such case, we generate a constraint from the `AVal` of the receiver to `WriteProp(prop, from)` where `prop` represents the property and `from` is the `AVal` of RHS.  
+- `IsAdded(other, to)` : For a binary addition, we generate a constraint from one operand to `IsAdded(other, to)` where `other` is the `AVal` of the other operand, and `to` is the `AVal` of the result of the addition. Basically, when a type is added to the operand, we look into the `AVal` of the other operand and conditionally add `PrimString` or `PrimNumber` to `to` `AVal`.
+- `IsCallee(self, args, ret, exc, delta)` : 
+- `IsCtor(args, ret, exc, delta)` : 
+- `IfObjType(aval)` : `IfObjType(aval)` is a wrapper of `aval`. If an `AVal` is wrapped by `IfObjType`, only `ObjType` can be propagated to `aval`. 
 
 ## Calcium plugin for webida
 ### Assist features

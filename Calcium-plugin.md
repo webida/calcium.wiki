@@ -10,5 +10,3 @@ The assist features of the plugin are
 - Auto-completion
 - Show type information
 - Show argument hints
-
-### Requests and responses to calcium

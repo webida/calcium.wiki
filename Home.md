@@ -44,6 +44,12 @@ Therefore, we know the propagation status from `types` and propagation graphs fr
 - `propagate(target)` : add all the types it has to the `target` and adds `target` to its `forwards`.
 
 ### VarBlock
+`VarBlock` represents a syntactic block where we can declare variables. We collect basic information about block scopes into `VarBlock`s use it to construct `Scope`.
+- Its instance variable `paren` is pointing to the parent `varBlock`.
+- Its instance variable `blockType` denotes its type of block. Possible types of a block are `globalBlock`, `oldFunctionBlock`, `arrowFunctionBlock`, `parameterBlock`, `catchBlock` and `normalBlock`.
+- Its instance variable `paramVarNames` has the array of its parameter variables, and `localVarNames` has the array of its local variables. These variables are used to create a `varMap` instance. `varMap` is a mapping from its variable names to their `AVal`s. 
+- Its instance variable `instances` is a mapping from `Context` to `varMap`. Note that one `varMap` can be included by multiple `Scope` instances. 
+- The most important method is `getScopeInstance(paren, delta)` which returns a `Scope` instance whose parent `Scope` is `paren` and whose `varMap` is an instance for `delta` context. 
 
 ### Scope
 

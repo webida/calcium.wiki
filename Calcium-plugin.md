@@ -6,13 +6,14 @@ The assist features of the plugin are
 - Select same variables: When the cursor is at a variable, we can select all the occurrences of the variable using multiple selection. See the following screenshot for the result of selecting occurrences of variable `clear`.
  - ![](https://cloud.githubusercontent.com/assets/10084341/11804427/0fd551ac-a347-11e5-9dd5-0151b0b01ef9.png)
 
-- Highlight same variables : When the cursor is a variable, the plugin automatically highlights all the occurrences of the variable. It helps find the variable when scope gets complicated. 
- - ![image](https://cloud.githubusercontent.com/assets/10084341/11804516/bfbbc240-a347-11e5-84d8-9ea5ef64fbb5.png)
+- Highlight same variables : When the cursor is a variable, the plugin automatically highlights all the occurrences of the variable. It helps find the variable when scope gets complicated. For example, see
+ - ![image](https://cloud.githubusercontent.com/assets/10084341/11804831/0d67e45e-a34a-11e5-8e6b-8de4ac0fe8c6.png)
 
-- Highlight same this keywords : When the cursor is at `this` keyword, the plugin automatically highlights all the occurrences of the same `this` and the owning function's `function` keyword. Especially when ordinary function and arrow functions are mixed, this feature helps find the equivalent `this`s and the owning function of `this`. 
+- Highlight same this keywords : When the cursor is at `this` keyword, the plugin automatically highlights all the occurrences of the same `this` and the owning function's `function` keyword. Especially when ordinary function and arrow functions are mixed, this feature helps find the equivalent `this`s and the owning function of `this`. For example, see
  - ![image](https://cloud.githubusercontent.com/assets/10084341/11804708/293807a0-a349-11e5-808c-c0d78153390e.png)
 
-- Jump to function definition
+- Jump to function definition: When the cursor is at an expression and the analysis has found that the expression can have a function value, we can jump to the definition site of the function by pressing `Alt-.`. For example, 
+ - 
 
 - Highlight escaping statements
 

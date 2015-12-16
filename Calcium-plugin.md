@@ -3,12 +3,12 @@ We developed an IDE plugin that uses calcium to provide content assist for JavaS
 ## Overall architecture
 ![image](https://cloud.githubusercontent.com/assets/10084341/11831941/d85a1ae0-a3f6-11e5-86c0-f4ca0d7db328.png)
 
-The previous diagram is simplified for calcium from hyukmin-kwon's bigger diagram. Let us explain some of the components. 
+The previous diagram is simplified for calcium from hyukmin-kwon's bigger diagram. Let us briefly explain each of the components. 
  - `CodeEditorViewer` is the class for editor instances of Webida IDE. In principle, content assists are executed as commands of `CodeEditorViewer`.
  - `ContentAssistDelegator` knows all the registered assist controllers. When an assist command is executed by the editor viewer, it handles the command by one of the controllers that support the command.
  - `CalciumControl` is the controller for calcium. It implements the interface `IContentAssist` whose abstract methods are `canExecute` and `execCommand`. Using these APIs, the `ContentAssistDelegator` can find out its assist commands and execute them. 
  - `Assist Worker` is the entry point of the web worker for content assist. When receiving a message induced by an assist command, it first finds out the appropriate engine module to process the message. When the message is for calcium, it executes the corresponding method of `CalciumEngine`. 
- - `CalciumEngine` is basically an object that contains methods to process the messages. The object is created in the module `calcium-server.js`. `CalciumEngine` internally invokes [[calcium's APIs|Query APIs]] to make the responses for the messages. 
+ - `CalciumEngine` is basically an object that contains methods to process the messages. The object is created in the module `calcium-server.js`. `CalciumEngine` internally invokes [[calcium's APIs|Query APIs]] to make the responses for the messages.
 
 ## Assist features
 There are the assist features of the calcium plugin that you can use on Webida IDE.

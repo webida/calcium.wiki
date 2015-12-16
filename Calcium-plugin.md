@@ -1,6 +1,17 @@
 We developed an IDE plugin that uses calcium to provide content assist for JavaScript, which you can find at [calcium plugin for webida](https://github.com/webida/webida-client/tree/master/apps/ide/src/plugins/webida.editor.code-editor.content-assist.calcium).
+
+## Overall architecture
+![image](https://cloud.githubusercontent.com/assets/10084341/11831941/d85a1ae0-a3f6-11e5-86c0-f4ca0d7db328.png)
+
+The previous diagram is simplified for calcium from hyukmin-kwon's bigger diagram. Let me explain some of the components. 
+ - `CodeEditorViewer` is the class for editor instances of Webida IDE. In principle, content assists are executed as commands of `CodeEditorViewer`.
+ - `ContentAssistDelegator` knows all the registered assist controllers. When an assist command is executed by the editor viewer, it executes each controller that supports the command.
+ - `CalciumControl` is the controller for calcium. It implements the interface `IContentAssist` whose abstract methods are `canExecute` and `execCommand`. Using these APIs, the `ContentAssistDelegator` can find out its assist commands and execute them. 
+ - `Assist Worker` is the entry point of the web worker for content assist. When receiving a message induced by an assist command, it first finds out the appropriate engine module to process the message. When the message is for calcium, it executes the corresponding method of `CalciumEngine`. 
+ - `CalciumEngine` is basically an object that contains methods to process the messages. The object is created in the module `calcium-server.js`. `CalciumEngine` internally invokes [[calcium's APIs|Query APIs]] to make the responses for the requests. 
+
 ## Assist features
-The assist features of the plugin are
+There are the assist features of the calcium plugin that you can use on Webida IDE.
 - Rename variables : When the cursor is at a variable, we can rename all the occurrences of the variable via a simple dialog.
 
 - Select same variables: When the cursor is at a variable, we can select all the occurrences of the variable using multiple selection. See the following screenshot for the result of selecting occurrences of variable `clear`.

@@ -62,4 +62,4 @@ However, the behavior of `addType` is quite different from that of `AbsVal`.
 - `IsAdded(other, to)` : For a binary addition, we generate a constraint from one operand to `IsAdded(other, to)` where `other` is the `AVal` of the other operand, and `to` is the `AVal` of the result of the addition. Basically, when a type is added to the operand, we look into the `AVal` of the other operand and conditionally add `PrimString` or `PrimNumber` to `to` `AVal`.
 - `IsCallee(self, args, ret, exc, delta)` : 
 - `IsCtor(args, ret, exc, delta)` : 
-- `IfObjType(aval)` : `IfObjType(aval)` is a wrapper of `aval`. If an `AVal` is wrapped by `IfObjType`, only `ObjType` can be propagated to `aval`. 
+- `IfObjType(aval)` : `IfObjType(aval)` is a wrapper of `AVal` `aval`. If an `AVal` is wrapped by `IfObjType`, only `ObjType` can be propagated to the `AVal`. 

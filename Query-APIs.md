@@ -41,17 +41,18 @@ Here are several API functions that calcium provides.
   Using this object, we can create the argument hint. Actually, we can use `getTypeData` and parse the type string. But such approach requires a parser for type strings and is error-prone.
 - `getDefinitionSitesAt(result.AST, result.Ĉ, startPos, endPos)` : `getDefinitionSitesAt` first finds the types at the range from `startPos` to `endPos`. Then, it returns an array of the definition sites of the function types. Each definition site is an object with properties `start`, `end` and `at`. `start` and `end` denotes the start and end of the definition and `at` is the position that we will jump to. For function declaration `at` will be the start of declared function name. For function expression `at` will be the start of the `function` keyword.  
 - `getCompletionAtPos(result, pos)` : `getCompletion` returns the list of completion candidates at `pos`. Let us show an example return value. 
-```javascript
-   { 
-     from: 100,
-     to: 100,
-     list: [
-       { text: "x", icon: "number" },
-       { text: "y", icon: "bool" },
-       { text: "id", icon: "fn" },
-       { text: "add", icon: "fn" }
-     ]
-   }
-```
- - `from` and `to` is the text range that will be replaced by the selected completion item. In the previous case, we will  insert the text since `from` and `to` are equal.
+
+ ```javascript
+    { 
+      from: 100,
+      to: 100,
+      list: [
+        { text: "x", icon: "number" },
+        { text: "y", icon: "bool" },
+        { text: "id", icon: "fn" },
+        { text: "add", icon: "fn" }
+      ]
+    }
+ ```
+ - `from` and `to` is the text range that will be replaced by the selected completion item. In the previous case, we will  simply insert the text since `from` and `to` are equal.
  - `list` contains the completion candidates. When we select an item, we replace the range with the string value of `text`. The string value of `icon` is a simple type hint of the candidate. 

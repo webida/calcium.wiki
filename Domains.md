@@ -60,6 +60,14 @@ However, the behavior of `addType` is quite different from that of `AbsVal`.
 - `ReadProp(prop, to)` : When an `AVal` for a receiver gets a new type, the `AVal` for the member access can get new types from the property of the new type. For such case, we generate a constraint from the `AVal` of the receiver to `new ReadProp(prop, to)` where `prop` is a string or null representing the property and `to` is the `AVal` for member access. When a type is added to the receiver `AVal`, `addType(obj)` is executed where `obj` being the new type. Due to JavaScript's prototype inheritance, in principle we should recursively generate similar constraints for all prototype types. However, we made an unsound choice : we stop visiting prototypes as soon as we find the property. The intention is to read out the property from the most closest types in the prototype chain. For assisting property names, often this unsound approach is faster and what users expect.
 - `WriteProp(prop, from)` : Assume we have a property write statement. When the `AVal` for the receiver gets a new type, its property should contain the types of RHS. For such case, we generate a constraint from the `AVal` of the receiver to `WriteProp(prop, from)` where `prop` represents the property and `from` is the `AVal` of RHS.  
 - `IsAdded(other, to)` : For a binary addition, we generate a constraint from one operand to `IsAdded(other, to)` where `other` is the `AVal` of the other operand, and `to` is the `AVal` of the result of the addition. Basically, when a type is added to the operand, we look into the `AVal` of the other operand and conditionally add `PrimString` or `PrimNumber` to `to` `AVal`.
-- `IsCallee(self, args, ret, exc, delta)` : 
-- `IsCtor(args, ret, exc, delta)` : 
+- `IsCallee(self, args, ret, exc, delta)` : For a method or a function call-site, we generate a constraint from the callee `AVal` to `IsCallee(self, args, ret, exc, delta)`. Let us explain the meaning of each argument. 
+ - `self` : `self` is the `AVal` of the receiver. When the call is not a method invocation, it will be an `AVal` containing the type for global object. 
+ - `args` : `args` is an array of `AVal` where the i-th element is the `AVal` of the i-th argument of the call.
+ - `ret` : `ret` is the `AVal` for the call expression. Inside the function, we shall propagate the arguments of return statements to the `AVal` of `ret`.
+ - `exc` : `exc` is the `AVal` for collecting escaping exceptions. Those exceptions that can escape the callee should be collected in `exc`.  
+ - `delta` : `delta` denotes the call-site context of the call. 
+Whenever an instance of `FnType` is propagated to the callee `AVal`, the corresponding function gets analyzed using `self`, `args`, `ret`, `exc` and `delta`. 
+- `IsCtor(args, ret, exc, delta)` : We use this constraint for `new` expression. This constraint is quite similar to `IsCallee` except a few things.
+ - we do not need `self` since `this` will refer to the newly created instance.
+ - By default, `ret` will get propagated from `this` in the constructor. 
 - `IfObjType(aval)` : `IfObjType(aval)` is a wrapper of `AVal` `aval`. If an `AVal` is wrapped by `IfObjType`, only `ObjType` can be propagated to the `AVal`. 

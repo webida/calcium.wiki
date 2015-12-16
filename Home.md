@@ -19,7 +19,7 @@ Calcium abstracts data to their types.
 
 ### Constraints
 On each of statements and expressions, we generate constraints and types are propagated according to the constraints. 
-We do not present the details of constraint generation. However, you can the overview from the data structure we use in the analysis. 
+We do not present all the details of constraint generation. However, you can get some idea from [[Domains]] we use in the analysis. 
 
 ## For more information on
 - analysis design, see [[Domains]].
